@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>EXCLUSIVE IOS - Download</title>
+<style>
+:root {
+  --neon: #00d4ff;
+  --blue-glow: #0099ff;
+  --green: #00ff88;
+  --bg: #020820;
+  --text: #e0f4ff;
+  --dark-blue: #001a33;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background: linear-gradient(180deg, #020820, #0a1540, #001a33);
+  color: var(--text);
+  min-height: 100vh;
+  padding: 20px;
+  position: relative;
+  overflow-x: hidden;
+}
+
+/* Animated background particles */
+.particles {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.particle {
+  position: absolute;
+  background: var(--neon);
+  border-radius: 50%;
+  opacity: 0.4;
+  animation: float 8s infinite ease-in-out;
+  box-shadow: 0 0 20px rgba(0, 212, 255, 0.6);
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0) translateX(0); }
+  25% { transform: translateY(-20px) translateX(10px); }
+  50% { transform: translateY(-10px) translateX(-10px); }
+  75% { transform: translateY(-30px) translateX(5px); }
+}
+
+.container {
+  max-width: 500px;
+  margin: 0 auto;
+  position: relative;
+  z-index: 1;
+}
+
+/* Header */
+.header {
+  text-align: center;
+  margin-bottom: 30px;
+  animation: slideDown 0.6s ease;
+}
+
+@keyframes slideDown {
+  from { opacity: 0; transform: translateY(-30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.logo {
+  width: 100px;
+  height: 100px;
+  margin: 0 auto 20px;
+  background: linear-gradient(135deg, #0099ff, var(--neon));
+  border-radius: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 48px;
+  font-weight: 900;
+  color: #001a33;
+  box-shadow: 0 20px 60px rgba(0, 212, 255, 0.6), 0 0 40px rgba(0, 212, 255, 0.4);
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { transform: scale(1); box-shadow: 0 20px 60px rgba(0, 212, 255, 0.6), 0 0 40px rgba(0, 212, 255, 0.4); }
+  50% { transform: scale(1.05); box-shadow: 0 25px 70px rgba(0, 212, 255, 0.8), 0 0 60px rgba(0, 212, 255, 0.6); }
+}
+
+h1 {
+  font-size: 32px;
+  font-weight: 900;
+  margin-bottom: 8px;
+  background: linear-gradient(90deg, var(--green), var(--neon));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  text-shadow: 0 0 30px rgba(0, 212, 255, 0.5);
+}
+
+.subtitle {
+  color: #7ea5d1;
+  font-size: 14px;
+}
+
+/* Card */
+.card {
+  background: linear-gradient(180deg, rgba(0,212,255,0.08), rgba(0,212,255,0.03));
+  border: 1px solid rgba(0, 212, 255, 0.3);
+  border-radius: 20px;
+  padding: 30px;
+  margin-bottom: 20px;
+  box-shadow: 0 20px 60px rgba(0, 100, 200, 0.4), 0 0 40px rgba(0, 212, 255, 0.2);
+  animation: slideUp 0.6s ease 0.2s both;
+}
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Features */
+.features {
+  margin: 25px 0;
+}
+
+.feature-item {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 15px;
+  margin-bottom: 12px;
+  background: linear-gradient(90deg, rgba(0, 255, 136, 0.08), rgba(0, 212, 255, 0.08));
+  border-radius: 12px;
+  border: 1px solid rgba(0, 212, 255, 0.2);
+  transition: all 0.3s;
+}
+
+.feature-item:hover {
+  transform: translateX(5px);
+  border-color: rgba(0, 212, 255, 0.5);
+  box-shadow: 0 4px 16px rgba(0, 212, 255, 0.3);
+}
+
+.feature-icon {
+  font-size: 28px;
+  min-width: 40px;
+  text-align: center;
+  filter: drop-shadow(0 0 8px rgba(0, 212, 255, 0.6));
+}
+
+.feature-text {
+  flex: 1;
+}
+
+.feature-title {
+  font-weight: 700;
+  margin-bottom: 4px;
+  font-size: 15px;
+  color: var(--neon);
+}
+
+.feature-desc {
+  font-size: 13px;
+  color: #7ea5d1;
+}
+
+/* Download Button */
+.download-btn {
+  display: block;
+  width: 100%;
+  padding: 18px;
+  background: linear-gradient(90deg, var(--green), var(--neon));
+  border: none;
+  border-radius: 16px;
+  color: #001a33;
+  font-size: 18px;
+  font-weight: 900;
+  text-decoration: none;
+  text-align: center;
+  cursor: pointer;
+  box-shadow: 0 8px 24px rgba(0, 212, 255, 0.6), 0 0 30px rgba(0, 212, 255, 0.3);
+  transition: all 0.3s;
+  position: relative;
+  overflow: hidden;
+}
+
+.download-btn::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+  transition: left 0.5s;
+}
+
+.download-btn:hover::before {
+  left: 100%;
+}
+
+.download-btn:hover {
+  box-shadow: 0 12px 32px rgba(0, 212, 255, 0.8), 0 0 50px rgba(0, 212, 255, 0.5);
+  transform: translateY(-2px);
+}
+
+.download-btn:active {
+  transform: scale(0.98);
+}
+
+.btn-icon {
+  margin-right: 8px;
+}
+
+/* Instructions */
+.instructions {
+  background: rgba(0, 26, 51, 0.6);
+  border: 1px solid rgba(0, 212, 255, 0.2);
+  border-radius: 16px;
+  padding: 20px;
+  margin-top: 20px;
+}
+
+.instructions h3 {
+  font-size: 16px;
+  margin-bottom: 15px;
+  color: var(--green);
+  text-shadow: 0 0 10px rgba(0, 255, 136, 0.6);
+}
+
+.step {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 12px;
+  padding: 10px;
+  border-radius: 8px;
+  background: rgba(0, 212, 255, 0.05);
+}
+
+.step-number {
+  min-width: 28px;
+  height: 28px;
+  background: linear-gradient(135deg, var(--neon), #0099ff);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 900;
+  font-size: 14px;
+  color: #001a33;
+  box-shadow: 0 0 12px rgba(0, 212, 255, 0.6);
+}
+
+.step-text {
+  flex: 1;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+/* Alert */
+.alert {
+  background: rgba(0, 212, 255, 0.1);
+  border: 1px solid rgba(0, 212, 255, 0.4);
+  border-radius: 12px;
+  padding: 15px;
+  margin-top: 20px;
+  display: flex;
+  gap: 12px;
+  align-items: start;
+}
+
+.alert-icon {
+  font-size: 24px;
+  filter: drop-shadow(0 0 8px rgba(0, 212, 255, 0.6));
+}
+
+.alert-text {
+  font-size: 13px;
+  line-height: 1.5;
+  color: #b3e6ff;
+}
+
+/* Footer */
+.footer {
+  text-align: center;
+  margin-top: 30px;
+  padding: 20px;
+  color: #7ea5d1;
+  font-size: 13px;
+  animation: slideUp 0.6s ease 0.4s both;
+}
+
+.footer strong {
+  color: var(--neon);
+  text-shadow: 0 0 10px rgba(0, 212, 255, 0.6);
+}
+
+/* Device check badge */
+.device-badge {
+  display: inline-block;
+  padding: 8px 16px;
+  background: rgba(0, 255, 136, 0.15);
+  border: 1px solid rgba(0, 255, 136, 0.4);
+  border-radius: 20px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--green);
+  margin-bottom: 20px;
+  box-shadow: 0 0 20px rgba(0, 255, 136, 0.3);
+}
+
+.device-badge.android {
+  background: rgba(255, 80, 80, 0.15);
+  border-color: rgba(255, 80, 80, 0.4);
+  color: #ff8080;
+  box-shadow: 0 0 20px rgba(255, 80, 80, 0.3);
+}
+
+/* Loading spinner */
+.spinner {
+  display: none;
+  width: 20px;
+  height: 20px;
+  border: 3px solid rgba(0, 212, 255, 0.3);
+  border-top-color: var(--neon);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+  margin: 0 auto;
+  box-shadow: 0 0 10px rgba(0, 212, 255, 0.5);
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+  body { padding: 15px; }
+  .card { padding: 20px; }
+  h1 { font-size: 28px; }
+  .logo { width: 80px; height: 80px; font-size: 40px; }
+}
+</style>
+</head>
+<body>
+
+<div class="particles" id="particles"></div>
+
+<div class="container">
+  <div class="header">
+    <div class="logo">⚡</div>
+    <h1>EXCLUSIVE IOS</h1>
+    <p class="subtitle">DNS Aim + Exclusive Panel</p>
+  </div>
+
+  <div id="deviceCheck"></div>
+
+  <div class="card">
+    <div class="features">
+      <div class="feature-item">
+        <div class="feature-icon">⚡</div>
+        <div class="feature-text">
+          <div class="feature-title">DNS EXCLUSIVE PRO+</div>
+          <div class="feature-desc">Optimasi Booster Device</div>
+        </div>
+      </div>
+
+      <div class="feature-item">
+        <div class="feature-icon">🎯</div>
+        <div class="feature-text">
+          <div class="feature-title">Aim Responsible</div>
+          <div class="feature-desc">Good DNS Exclusive: AimBoost + High Performances</div>
+        </div>
+      </div>
+
+      <div class="feature-item">
+        <div class="feature-icon">📱</div>
+        <div class="feature-text">
+          <div class="feature-title">Exclusive Panel Apps</div>
+          <div class="feature-desc">Good Features and High Secure</div>
+        </div>
+      </div>
+
+      <div class="feature-item">
+        <div class="feature-icon">🔒</div>
+        <div class="feature-text">
+          <div class="feature-title">Safe & Official</div>
+          <div class="feature-desc">Signed by Apple, 100% Safe</div>
+        </div>
+      </div>
+    </div>
+
+    <a href="#" id="downloadBtn" class="download-btn">
+      <span class="btn-icon">📥</span>
+      Download & Install Profile
+    </a>
+
+    <div class="alert">
+      <div class="alert-icon">⚠️</div>
+      <div class="alert-text">
+        <strong>Khusus iPhone/iPad!</strong> File ini hanya bisa diinstall di perangkat iOS. Pastikan Safari sebagai browser default.
+      </div>
+    </div>
+  </div>
+
+  <div class="instructions">
+    <h3>📋 Cara Install</h3>
+    
+    <div class="step">
+      <div class="step-number">1</div>
+      <div class="step-text">Tap tombol <strong>Download</strong> di atas</div>
+    </div>
+
+    <div class="step">
+      <div class="step-number">2</div>
+      <div class="step-text">Safari akan tanya "Allow download?" → Tap <strong>Allow</strong></div>
+    </div>
+
+    <div class="step">
+      <div class="step-number">3</div>
+      <div class="step-text">Buka <strong>Settings</strong> → <strong>Profile Downloaded</strong></div>
+    </div>
+
+    <div class="step">
+      <div class="step-number">4</div>
+      <div class="step-text">Tap <strong>Install</strong> → Masukkan passcode → <strong>Install</strong> lagi</div>
+    </div>
+
+    <div class="step">
+      <div class="step-number">5</div>
+      <div class="step-text">Done! Icon <strong>EXCLUSIVE</strong> muncul di home screen ✅</div>
+    </div>
+  </div>
+
+  <div class="footer">
+    <p>Developed by <strong>MDZZFVX</strong></p>
+    <p style="margin-top: 8px; font-size: 12px;">v3.0 EXCLUSIVE Edition</p>
+  </div>
+</div>
+
+<script>
+// Generate blue glowing particles
+const particlesContainer = document.getElementById('particles');
+for (let i = 0; i < 20; i++) {
+  const particle = document.createElement('div');
+  particle.className = 'particle';
+  particle.style.width = Math.random() * 5 + 2 + 'px';
+  particle.style.height = particle.style.width;
+  particle.style.left = Math.random() * 100 + '%';
+  particle.style.top = Math.random() * 100 + '%';
+  particle.style.animationDelay = Math.random() * 8 + 's';
+  particle.style.animationDuration = Math.random() * 6 + 6 + 's';
+  particlesContainer.appendChild(particle);
+}
+
+// Device detection
+const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) && !window.MSStream;
+const deviceCheck = document.getElementById('deviceCheck');
+
+if (isIOS) {
+  deviceCheck.innerHTML = '<div class="device-badge">✅ iOS Device Detected</div>';
+} else {
+  deviceCheck.innerHTML = '<div class="device-badge android">⚠️ Perangkat Non-iOS Terdeteksi</div>';
+}
+
+// Download button
+const downloadBtn = document.getElementById('downloadBtn');
+
+downloadBtn.addEventListener('click', function(e) {
+  e.preventDefault();
+  
+  if (!isIOS) {
+    alert('⚠️ File ini hanya bisa diinstall di iPhone/iPad!\n\nSilakan buka halaman ini di perangkat iOS.');
+    return;
+  }
+
+  // GANTI URL INI DENGAN LINK FILE .mobileconfig KAMU!
+  // Upload file ke GitHub/Google Drive/Dropbox, terus paste link-nya di sini
+  const fileURL = 'https://onetimedrop.app/#YqS8tm0LmmBm2f0JuO4fNA5HvLzoivfnqysyQl6Oq650sUIbdzW0pBF5l1l5gMzAGxD1iAOzT7iSLK5eYsQU8Z1';
+  
+  // Cek apakah URL sudah diganti
+  if (fileURL.includes('example.com')) {
+    alert('⚠️ Developer belum upload file!\n\nSilakan hubungi MDZZFVX untuk mendapatkan file yang valid.');
+    return;
+  }
+
+  // Show loading
+  downloadBtn.innerHTML = '<div class="spinner"></div>';
+  document.querySelector('.spinner').style.display = 'block';
+
+  // Simulate download delay
+  setTimeout(() => {
+    window.location.href = fileURL;
+    
+    setTimeout(() => {
+      downloadBtn.innerHTML = '<span class="btn-icon">✅</span> Download Dimulai!';
+      
+      setTimeout(() => {
+        downloadBtn.innerHTML = '<span class="btn-icon">📥</span> Download & Install Profile';
+      }, 2000);
+    }, 500);
+  }, 800);
+});
+
+// Prevent right click on mobile
+document.addEventListener('contextmenu', e => e.preventDefault());
+</script>
+
+</body>
+</html>
